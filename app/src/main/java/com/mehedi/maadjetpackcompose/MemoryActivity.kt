@@ -4,18 +4,20 @@ import android.content.ComponentCallbacks2
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-class MemoryActivity : AppCompatActivity(), ComponentCallbacks2  {
+class MemoryActivity : ComponentActivity(), ComponentCallbacks2  {
 
     private val idList = arrayListOf<Int>()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         logCurrentMemoryProfile("onCreate start")
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_memory)
@@ -41,7 +43,7 @@ class MemoryActivity : AppCompatActivity(), ComponentCallbacks2  {
         logCurrentMemoryProfile("execute current idList size : ${idList.size}")
     }
 
-    // adb shell am send-trim-memory com.outcomeschool.android.memory.usage 1
+    // adb shell am send-trim-memory com.mehedi.maadjetpackcompose 1
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         Log.d("MainActivity", "onTrimMemory")
