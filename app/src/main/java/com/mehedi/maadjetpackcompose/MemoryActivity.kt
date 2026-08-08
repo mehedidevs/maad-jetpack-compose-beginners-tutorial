@@ -43,7 +43,7 @@ class MemoryActivity : ComponentActivity(), ComponentCallbacks2  {
         logCurrentMemoryProfile("execute current idList size : ${idList.size}")
     }
 
-    // adb shell am send-trim-memory com.mehedi.maadjetpackcompose 1
+    //adb shell am send-trim-memory com.mehedi.maadjetpackcompose 1
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         Log.d("MainActivity", "onTrimMemory")
